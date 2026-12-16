@@ -1,0 +1,105 @@
+/* ==========================================
+   1. Overall Layout
+   ========================================== */
+
+.page[data-frame="full-width"] {
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 1080px;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  padding-left: clamp(20px, 4vw, 48px);
+  padding-right: clamp(20px, 4vw, 48px);
+}
+
+.page[data-frame="full-width"] > #quartz-body {
+  box-sizing: border-box;
+
+  min-width: 0;
+  padding: 0;
+}
+
+.page[data-frame="full-width"] > #quartz-body
+:is(.center, .page-header, article, footer) {
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  margin-inline: 0;
+  overflow-wrap: anywhere;
+}
+
+.page[data-frame="full-width"] > #quartz-body .page-header {
+  margin-top: 48px;
+}
+
+/* ==========================================
+   2. Color Palette
+   ========================================== */
+
+.page:has(.sw-intro) {
+  --sw-ink: #102c43;
+  --sw-body: #354f63;
+  --sw-accent: #006e68;
+  --sw-rule: #dbe5eb;
+  --sw-surface: #eef7f6;
+}
+
+/* Dark mode */
+
+:root[saved-theme="dark"] .page:has(.sw-intro),
+:root[data-theme="dark"] .page:has(.sw-intro) {
+  --sw-ink: #f1f7fc;
+  --sw-body: #c5d6e2;
+  --sw-accent: #80e2d2;
+  --sw-rule: #374954;
+}
+
+/* ==========================================
+   3. Typography
+   ========================================== */
+
+#quartz-body article:has(.sw-intro) {
+  color: var(--sw-body);
+  font-size: 1.1rem;
+  line-height: 1.65;
+
+  text-align: left;
+  overflow-wrap: anywhere;
+
+  margin-top: 0;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  p, li, ul {
+    color: var(--sw-body);
+    font-size: inherit;
+    line-height: inherit;
+    max-width: none;
+  }
+
+  h1, h2, h3, strong {
+    color: var(--sw-ink);
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0;
+    padding: 0;
+  }
+}
